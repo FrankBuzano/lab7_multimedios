@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ══════════════════════════════════════════
+   Design Tokens
+   ══════════════════════════════════════════ */
+:root {
+  /* Backgrounds */
+  --bg-base: #0a0a12;
+  --bg-surface: #111119;
+  --bg-elevated: #1a1a28;
+  --bg-hover: #22223a;
+
+  /* Accents */
+  --accent-indigo: #6366f1;
+  --accent-indigo-light: #818cf8;
+  --accent-indigo-glow: rgba(99, 102, 241, 0.25);
+  --accent-pink: #ec4899;
+  --accent-pink-light: #f472b6;
+  --accent-pink-glow: rgba(236, 72, 153, 0.25);
+
+  /* Gradient */
+  --gradient-accent: linear-gradient(135deg, var(--accent-indigo), var(--accent-pink));
+
+  /* Text */
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Borders */
+  --border-subtle: #1e1e32;
+  --border-default: #2a2a44;
+  --border-strong: #3a3a5c;
+
+  /* Spacing */
+  --sidebar-width: 300px;
+  --header-height: 56px;
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ══════════════════════════════════════════
+   Reset & Base
+   ══════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════════
+   App Layout (Mobile First)
+   ══════════════════════════════════════════ */
+.app-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: var(--header-height) auto 1fr;
+  grid-template-areas:
+    "header"
+    "sidebar"
+    "main";
+  min-height: 100vh;
+  width: 100vw;
+}
+
+.app-layout > app-header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.app-layout > skill-sidebar {
+  grid-area: sidebar;
+  max-height: 35vh; /* Keep it compact on mobile */
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.app-layout > topic-viewer {
+  grid-area: main;
+}
+
+/* ══════════════════════════════════════════
+   Desktop Layout (min-width: 768px)
+   ══════════════════════════════════════════ */
+@media (min-width: 768px) {
+  body {
+    overflow: hidden;
+  }
+  
+  .app-layout {
+    grid-template-columns: var(--sidebar-width) 1fr;
+    grid-template-rows: var(--header-height) 1fr;
+    grid-template-areas:
+      "header  header"
+      "sidebar main";
+    height: 100vh;
+  }
+
+  .app-layout > app-header {
+    position: relative;
+  }
+
+  .app-layout > skill-sidebar {
+    max-height: none;
+    border-bottom: none;
+    border-right: 1px solid var(--border-subtle);
+  }
+}
+
+/* ══════════════════════════════════════════
+   Custom Scrollbar
+   ══════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
